@@ -13,13 +13,14 @@
 
   ;; Custom keybindings
   (meow-leader-define-key
-   '("/" . consult-ripgrep)
    '("," . consult-buffer)
-   '("<" . consult-project-buffer)
    '("." . find-file)
+   '("/" . consult-ripgrep)
+   '("<" . consult-project-buffer)
    '(">" . project-find-file)
+   '("C" . org-capture)
+   '("X" . scratch-buffer)
    '("a" . org-agenda)
-   '("c" . org-capture)
    '("f" . apheleia-format-buffer)
    '("n" . denote)
    '("o" . consult-outline)
