@@ -72,6 +72,7 @@
 (require 'herbsi-org)
 (require 'herbsi-beancount)
 (require 'herbsi-denote)
+(require 'herbsi-howm)
 (require 'herbsi-langs)
 (require 'herbsi-eglot)
 (require 'herbsi-ess)
