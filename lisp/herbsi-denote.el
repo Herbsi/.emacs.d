@@ -11,7 +11,6 @@
   (setopt denote-directory org-directory)
   (setopt denote-dired-directories `(,denote-directory ,(expand-file-name "~/Resources/") ,(expand-file-name "~/Archive/")))
   (setopt denote-dired-directories-include-subdirectories t)
-  (setopt denote-excluded-directories-regexp "Finance")
 
   (with-eval-after-load 'org
     (setopt denote-known-keywords (cl-remove-if-not #'stringp (mapcar #'car org-tag-alist))))
