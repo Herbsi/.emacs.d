@@ -3,10 +3,14 @@
 ;;; Code:
 
 
-(use-package envrc
-  :demand t
+(use-package buffer-env
+  :hook ((hack-local-variables-hook comint-mode-hook) . buffer-env-update)
   :config
-  (envrc-global-mode +1))
+  (advice-add 'buffer-env-update :around
+              (lambda (fn &rest args)
+                (let ((shell-file-name (executable-find "sh")))
+                  (apply fn args))))
+  (add-to-list 'buffer-env-command-alist '("/\\.envrc\\'" . "direnv exec . env -0")))
 
 
 
