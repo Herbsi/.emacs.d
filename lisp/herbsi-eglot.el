@@ -5,6 +5,7 @@
 
 (use-feature eglot
   :hook (ess-r-mode-hook . eglot-ensure)
+  :hook (janet-ts-mode-hook . eglot-ensure)
   :hook ((python-mode-hook python-ts-mode-hook) . eglot-ensure)
   :hook (rustic-mode-hook . eglot-ensure)
   :config
@@ -18,6 +19,9 @@
    '(ess-r-mode . ("air" "language-server")))
   (add-to-list
    'eglot-server-programs
+   '(janet-ts-mode . ("janet-lsp" "--stdio")))
+  (add-to-list
+   'eglot-server-programs
    '(rustic-mode
      ("rust-analyzer" :initializationOptions (:check (:command "clippy"))))))
 
@@ -29,13 +33,10 @@
 
 (use-feature treesit
   :config
-  ;; Grammar sources for manual `treesit-install-language-grammar'
-  ;; runs; no automatic installation, so init never touches the
-  ;; network.  ikatyang's markdown and yaml repos are archived; the
-  ;; tree-sitter-grammars forks are maintained.
   (dolist (grammar
            '((css "https://github.com/tree-sitter/tree-sitter-css")
              (elisp "https://github.com/Wilfred/tree-sitter-elisp")
+             (janet-simple "https://github.com/sogaiu/tree-sitter-janet-simple")
              (json "https://github.com/tree-sitter/tree-sitter-json")
              (lua "https://github.com/tjdevries/tree-sitter-lua")
              (markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown")

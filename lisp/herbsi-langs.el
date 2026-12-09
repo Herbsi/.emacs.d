@@ -118,6 +118,19 @@
   :mode ("\\.csv\\'" . csv-mode))
 
 
+;;;; janet
+
+
+(use-package janet-ts-mode
+  :mode ("\\.\\(jdn\\|janet\\)\\'")
+  :elpaca (:host github :repo "sogaiu/janet-ts-mode" :files ("*.el")))
+
+
+(use-package flymake-janet
+  :elpaca (:host github :repo "torusJKL/flymake-janet")
+  :hook (janet-ts-mode-hook . flymake-janet-setup))
+
+
 ;;;; lua-mode
 
 (use-package lua-mode
