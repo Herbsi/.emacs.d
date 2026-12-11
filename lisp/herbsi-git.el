@@ -36,7 +36,7 @@
 (use-feature project
   :config
   (setopt project-list-file (expand-file-name "projects" herbsi-state-dir))
-  (setopt project-vc-extra-root-markers '(".project"))
+  (setopt project-vc-extra-root-markers '(".project" "Cargo.toml" "pyproject.toml"))
   (setopt project-key-prompt-style t)
   (setopt project-switch-commands
 	      '((project-find-file "Find file" ?f)
