@@ -23,7 +23,10 @@
   (add-to-list
    'eglot-server-programs
    '(rustic-mode
-     ("rust-analyzer" :initializationOptions (:check (:command "clippy"))))))
+     ("rust-analyzer" :initializationOptions (:check (:command "clippy")))))
+  (add-to-list
+   'eglot-server-programs
+   '(typst-ts-mode . ("tinymist" "lsp"))))
 
 
 (use-package consult-eglot

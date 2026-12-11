@@ -155,6 +155,13 @@
   (setopt rustic-lsp-client 'eglot))
 
 
+;;;; typst
+
+(use-package typst-ts-mode
+  :after treesit
+  :mode ("\\.typ" . typst-ts-mode))
+
+
 
 (provide 'herbsi-langs)
 ;;; herbsi-langs.el ends here

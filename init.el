@@ -78,7 +78,6 @@
 (require 'herbsi-ess)
 (require 'herbsi-python)
 (require 'herbsi-scheme)
-(require 'herbsi-typst)
 
 
 
