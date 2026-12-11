@@ -6,8 +6,8 @@
 (use-feature python
   :defer t
   :config
-  (setopt python-shell-interpreter "ipython")
-  (setopt python-shell-interpreter-args "-i --simple-prompt --InteractiveShell.display_page=True")
+  (setopt python-shell-interpreter "uv")
+  (setopt python-shell-interpreter-args "run -- ipython -i --simple-prompt")
   (setopt python-check-command "ruff check"))
 
 
