@@ -22,6 +22,9 @@
    '(janet-ts-mode . ("janet-lsp" "--stdio")))
   (add-to-list
    'eglot-server-programs
+   '((python-base-mode :language-id "python") . ("pyrefly" "lsp")))
+  (add-to-list
+   'eglot-server-programs
    '(rustic-mode
      ("rust-analyzer" :initializationOptions (:check (:command "clippy")))))
   (add-to-list
