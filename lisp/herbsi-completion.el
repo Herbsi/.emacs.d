@@ -259,6 +259,7 @@
          ([remap load-theme] . consult-theme)
          ([remap man] . consult-man)
          ([remap project-switch-to-buffer] . consult-project-buffer)
+         ([remap recentf] . consult-recent-file)
          ([remap switch-to-buffer] . consult-buffer)
          ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
          ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
