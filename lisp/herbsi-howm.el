@@ -5,6 +5,7 @@
 
 (defun herbsi-howm-memo-file ()
   "Return a fresh howm memo file for `org-capture'."
+  (require 'howm)
   (expand-file-name (howm-file-name) howm-directory))
 
 
@@ -31,11 +32,19 @@
 
 
 (use-package howm
-  :demand t
   :init
   (require 'howm-org)
   (setopt howm-file-name-format "%Y%m%dT%H%M%S.org")
   (setopt howm-follow-theme t)
+  (with-eval-after-load 'org-capture
+    (add-to-list 'org-capture-templates
+                 '("h" "Howm memo" entry
+                   (file herbsi-howm-memo-file)
+                   "* %?\n%U\n"
+                   :empty-lines 1
+                   :no-save t
+                   :jump-to-captured t
+                   :kill-buffer t)))
   :hook (text-mode-hook . howm-mode)
   :config
   (setopt howm-home-directory org-directory)
@@ -53,17 +62,7 @@
   (define-advice howm-exclude-p (:around (_ filename) whitelist)
     (not (string-match-p "\\.\\(org\\|md\\|txt\\|typ\\)$" filename)))
 
-  (herbsi-howm-strip-keys)
-
-  (with-eval-after-load 'org-capture
-    (add-to-list 'org-capture-templates
-                 '("h" "Howm memo" entry
-                   (file herbsi-howm-memo-file)
-                   "* %?\n%U\n"
-                   :empty-lines 1
-                   :no-save t
-                   :jump-to-captured t
-                   :kill-buffer t))))
+  (herbsi-howm-strip-keys))
 
 
 

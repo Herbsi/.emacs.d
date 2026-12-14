@@ -6,11 +6,12 @@
 ;;;; Org-mode (personal information manager)
 
 (use-package org
+  :ensure (org :ref "release_9.8.13")
+  :defer t
   :init
   (setopt org-directory (expand-file-name "~/Org/"))
   (setopt org-list-allow-alphabetical t)
   (setopt org-imenu-depth 7)
-
   (add-to-list 'safe-local-variable-values '(org-hide-leading-stars . t))
   (add-to-list 'safe-local-variable-values '(org-hide-macro-markers . t))
   :bind (:map org-mode-map
@@ -71,14 +72,7 @@
   (setopt org-link-context-for-files t)
   (setopt org-link-keep-stored-after-insertion nil)
   (setopt org-id-link-to-org-use-id t)
-
-  ;;;;; capture
-  (setopt org-capture-templates
-	      '(("b" "Bookmark" entry (file "19990206T020000--bookmarks.org")
-	         "* %? %^g\n:PROPERTIES:\n:CREATED: %u\n:END:\n\n" :empty-lines 1)
-	        ("w" "Working Memory" plain (file "19990206T010000--working-memory.txt")
-	         "%u: %?\n\n" :empty-lines 1)))
-
+  
   (with-eval-after-load 'pulsar
     (add-hook 'org-follow-link-hook #'pulsar-recenter-center)
     (add-hook 'org-follow-link-hook #'pulsar-reveal-entry)))
@@ -128,6 +122,18 @@
   (with-eval-after-load 'pulsar
     (add-hook 'org-agenda-after-show-hook #'pulsar-recenter-center)
     (add-hook 'org-agenda-after-show-hook #'pulsar-reveal-entry)))
+
+
+;;;; capture
+
+(use-feature org-capture
+  :defer t
+  :config
+  (setopt org-capture-templates
+	      '(("b" "Bookmark" entry (file "19990206T020000--bookmarks.org")
+	         "* %? %^g\n:PROPERTIES:\n:CREATED: %u\n:END:\n\n" :empty-lines 1)
+	        ("w" "Working Memory" plain (file "19990206T010000--working-memory.txt")
+	         "%u: %?\n\n" :empty-lines 1))))
 
 
 ;;;; ids
