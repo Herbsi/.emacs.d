@@ -43,7 +43,7 @@
 
 (add-hook 'elpaca-after-init-hook
           (lambda ()
-            (setq gc-cons-threshold (* 100 100 8)
+            (setq gc-cons-threshold (* 8 1000 1000)
                   gc-cons-percentage 0.1
                   file-name-handler-alist early-init-file-name-handler-alist)))
 
