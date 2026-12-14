@@ -13,6 +13,7 @@
   (setopt eglot-autoshutdown t)
   (setopt eglot-connect-timeout 10)
   (setopt eglot-send-changes-idle-time 0.5)
+  (setopt eglot-watch-files-outside-project-root nil)
   (fset #'jsonrpc--log-event #'ignore)
   (add-to-list
    'eglot-server-programs
